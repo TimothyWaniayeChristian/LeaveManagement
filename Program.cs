@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Connection string - change password to match your Docker SA password
+
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-                       ?? "Server=localhost,1433;Database=LeaveManagementDB;User Id=sa;Password=YourStrong!Passw0rd;";
+                       ?? "Server=localhost,1433;Database=LeaveManagementDB;User Id=sa;Password=@Nabutanyi1;";
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
@@ -16,10 +16,16 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
     options.Password.RequireDigit = true;
     options.Password.RequiredLength = 6;
-    // keep other options simple for dev
+    
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
+
+// Configure login path for unauthenticated users
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+});
 
 builder.Services.AddControllersWithViews();
 
@@ -29,7 +35,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Dev helpers
+
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
@@ -51,12 +57,12 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// === Ensure DB exists and seed a simple HR user & roles (DEV only) ===
+
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     var db = services.GetRequiredService<ApplicationDbContext>();
-    db.Database.Migrate(); // create/migrate DB (requires Microsoft.EntityFrameworkCore.Tools at dev time)
+    db.Database.Migrate(); 
 
     var roleMgr = services.GetRequiredService<RoleManager<IdentityRole>>();
     var userMgr = services.GetRequiredService<UserManager<ApplicationUser>>();
