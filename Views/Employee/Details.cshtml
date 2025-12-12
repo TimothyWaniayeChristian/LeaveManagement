@@ -1,0 +1,34 @@
+@model LeaveManagement.Models.Employee
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2>@Model.FirstName @Model.LastName</h2>
+<p><strong>Department:</strong> @Model.Department</p>
+<p><strong>Type:</strong> @Model.EmployeeType</p>
+<p><strong>Date of Birth:</strong> @Model.DateOfBirth.ToShortDateString()</p>
+
+<h3>Leave Requests</h3>
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Start</th>
+        <th>End</th>
+        <th>Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var l in Model.LeaveRequests)
+    {
+        <tr>
+            <td>@l.StartDate.ToShortDateString()</td>
+            <td>@l.EndDate.ToShortDateString()</td>
+            <td>@l.NumberOfDays</td>
+            <td>@l.Reason</td>
+            <td>@l.Status</td>
+        </tr>
+    }
+    </tbody>
+</table>

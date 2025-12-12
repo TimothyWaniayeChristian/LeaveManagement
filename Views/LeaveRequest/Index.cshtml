@@ -1,0 +1,51 @@
+@model IEnumerable<LeaveManagement.Models.LeaveRequest>
+@{
+    ViewData["Title"] = "Leave Requests";
+}
+
+<h2>Leave Requests</h2>
+<a class="btn btn-success mb-3" href="/LeaveRequest/Create">New Leave Request</a>
+<a class="btn btn-info mb-3" href="/LeaveRequest/ExportExcel">Export Excel</a>
+<a class="btn btn-warning mb-3" href="/LeaveRequest/ExportPdf">Export PDF</a>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Employee</th>
+        <th>Department</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var l in Model)
+    {
+        <tr>
+            <td>@l.Employee?.FirstName @l.Employee?.LastName</td>
+            <td>@l.Employee?.Department</td>
+            <td>@l.StartDate.ToShortDateString()</td>
+            <td>@l.EndDate.ToShortDateString()</td>
+            <td>@l.NumberOfDays</td>
+            <td>@l.Reason</td>
+            <td>@l.Status</td>
+            <td>
+                @if (l.Status == "Pending")
+                {
+                    <form method="post" action="/LeaveRequest/Approve" style="display:inline">
+                        <input type="hidden" name="id" value="@l.Id" />
+                        <button class="btn btn-success btn-sm">Approve</button>
+                    </form>
+                    <form method="post" action="/LeaveRequest/Deny" style="display:inline">
+                        <input type="hidden" name="id" value="@l.Id" />
+                        <button class="btn btn-danger btn-sm">Deny</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.DS_Store
+*.vs/
+.vscode/
+*.db
+*.sqlite
+appsettings.Development.json
